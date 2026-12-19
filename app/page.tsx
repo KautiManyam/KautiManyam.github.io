@@ -14,7 +14,7 @@ const social = [
   { label: "Email", href: "mailto:" + contact.email, icon: <Mail size={17}/> },
 ];
 function SocialLinks({ compact = false }: { compact?: boolean }) {
-  return social.map(({label,href,icon}) => <a key={label} className={compact ? "icon-link" : "text-action"} href={href} aria-label={label} title={label}>{icon}{!compact && label}</a>);
+  return social.filter(item => !compact || item.label !== "Email").map(({label,href,icon}) => <a key={label} className={compact ? "icon-link" : "text-action"} href={href} aria-label={label} title={label}>{icon}{!compact && label}</a>);
 }
 function ResumeLink() {
   return <a href={contact.resume} className="resume"><FileText size={15}/> Resume.pdf</a>;

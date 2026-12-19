@@ -272,3 +272,150 @@ dd span { font-size: 13px; font-weight: 450; color: var(--muted); white-space: n
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { transition: none!important; scroll-behavior: auto!important; }
 }
+
+/* Obsidian battle deck */
+:root{--bg:#090a0d;--purple:#c084fc;--gold:#fbbf24}
+body{background:radial-gradient(ellipse at 52% 0%,#171821 0%,transparent 52%),linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px),var(--bg);background-size:auto,48px 48px,48px 48px,auto}
+.glass{background:rgba(255,255,255,.03);backdrop-filter:blur(14px)}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;letter-spacing:0;line-height:1.5}
+.compact-copy{padding:0}
+.slide-inner{width:min(1250px,100%)}
+.overview{max-width:1120px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.section-heading .slide-title,.section-heading h2{margin:0;line-height:1.12;letter-spacing:-.05em;font-size:clamp(31px,3.7vw,46px);font-weight:600}
+.section-heading p{color:var(--muted);font-size:13px;margin-top:6px}
+.section-heading h2 span{color:var(--accent)}
+.average{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:13px}
+.average>div{display:flex;flex-direction:column;gap:2px}
+.average>div span{font-size:10px;color:var(--muted);white-space:nowrap}
+.average strong{font:21px/1.1 var(--mono);color:#e4baff}
+.deck-count{font:10px var(--mono);color:var(--muted);border-left:1px solid var(--border);padding-left:12px;white-space:nowrap}
+.deck-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:17px}
+.deck-filters button{padding:7px 13px;border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--muted);transition:color .2s,background .2s,border-color .2s}
+.deck-filters button:hover{color:var(--text)}
+.deck-filters button[aria-pressed=true]{background:#ffffff0d;color:var(--text);border-color:#ffffff25}
+.battle-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;animation:deal .3s var(--ease) both}
+@keyframes deal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.battle-card{min-height:205px;padding:17px;border-top-color:color-mix(in srgb,var(--rarity),transparent 42%);border-radius:15px}
+.battle-card:hover,.battle-card:focus-visible{border-top-color:var(--rarity);box-shadow:0 0 18px color-mix(in srgb,var(--rarity),transparent 93%),0 14px 24px #0003}
+.rarity-common{--rarity:#64748b}
+.rarity-rare{--rarity:#38bdf8}
+.rarity-epic{--rarity:#a855f7}
+.rarity-legendary{--rarity:#fbbf24}
+.card-top{display:flex;align-items:center;gap:9px;width:100%;margin-bottom:11px}
+.elixir{position:relative;width:27px;height:31px;display:inline-grid;place-items:center;flex-shrink:0}
+.elixir svg{position:absolute;width:100%;height:100%}
+.elixir b{position:relative;font:600 13px var(--mono);color:#faf2ff;margin-top:5px}
+.rarity{font:9px var(--mono);text-transform:uppercase;letter-spacing:.065em;color:color-mix(in srgb,var(--rarity),#e4e4e7 38%)}
+.inspect-arrow{margin-left:auto;color:#81818c}
+.battle-card:hover .inspect-arrow{color:#fff}
+.battle-card .card-title{font-size:17px;line-height:1.2}
+.battle-card .card-subtitle{font-size:11px;margin:5px 0 14px}
+.battle-card .card-metric{font-size:15px;font-weight:600;letter-spacing:-.05em}
+.battle-card .measure{font-size:11px;line-height:1.4}
+.battle-card .tags{margin-top:12px;gap:4px}
+.battle-card .tag{font-size:9px;padding:3px 5px}
+.deck-note{font-size:11px;color:var(--muted);margin-top:14px}
+.architecture{padding:16px 18px;margin-bottom:21px;border:1px solid var(--border);border-radius:12px;background:#ffffff05}
+.architecture h3{font-size:12px;font-weight:600;color:var(--accent);margin-bottom:7px}
+.architecture p{font-size:13px;color:#c3c3cd;line-height:1.7}
+.arena-label{display:inline-flex;gap:7px;align-items:center;font:11px var(--mono);color:#d5b5f5;white-space:nowrap}
+.arena{padding:22px;display:grid;grid-template-columns:minmax(240px,.7fr) minmax(0,1.5fr);gap:24px;border-radius:20px}
+.arena-controls{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.deploy{display:flex;align-items:center;text-align:left;gap:12px;padding:15px 13px;border-radius:12px;border:1px solid var(--border);background:#ffffff04;transition:background .2s,border-color .2s}
+.deploy:hover,.deploy.chosen{background:#c084fc09;border-color:#c084fc50}
+.deploy-icon{display:grid;place-items:center;background:#c084fc12;width:39px;height:39px;border-radius:10px;color:#d6b6fc;flex-shrink:0}
+.deploy strong,.deploy small{display:block}
+.deploy strong{font-size:13px;font-weight:600}
+.deploy small{font-size:10px;color:var(--muted);margin-top:4px}
+.deploy>svg{margin-left:auto;color:var(--muted);flex-shrink:0}
+.simulation-note{font-size:11px;line-height:1.65;color:var(--muted);margin-top:4px}
+.arena-monitor{border:1px solid var(--border);border-radius:13px;background:#090a0d90;padding:24px;min-width:0}
+.monitor-top,.monitor-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.latency{font:clamp(32px,5vw,61px)/1.16 var(--mono);letter-spacing:-.08em;color:#f2eff7;margin-top:5px}
+.latency small{font-size:.45em;color:#b8a9c8;letter-spacing:-.03em}
+.run-state{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}
+.run-state i{width:6px;height:6px;background:#a1a1aa;border-radius:50%}
+.run-state.running i{background:#c084fc;box-shadow:0 0 7px #c084fc88}
+.sparkline{width:100%;height:145px;margin:22px 0 10px;display:block}
+.monitor-bottom{font-size:10px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+.monitor-bottom strong{font:11px var(--mono);color:#e2d5ee}
+.road-trophy{color:#d9ba6d}
+.road{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;padding:0;margin:38px 0 25px;gap:8px}
+.road:before{content:"";position:absolute;top:48px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,#806833,#ad914e,#806833)}
+.road li{min-width:0}
+.milestone{width:100%;display:flex;align-items:center;flex-direction:column;text-align:center;gap:10px;padding:0 5px 12px;position:relative}
+.road-date{font:10px/1.3 var(--mono);color:#a1a1aa;white-space:nowrap}
+.road-marker{position:relative;width:32px;height:32px;border:1px solid #6e5c37;background:#15120e;display:grid;place-items:center;border-radius:50%;margin:10px 0 3px;color:#a99564;transition:background .22s,border-color .22s,box-shadow .22s}
+.milestone.active .road-marker{background:#312511;color:#f7d175;border-color:#e6b75c;box-shadow:0 0 18px #fbbf2425}
+.milestone strong{font-size:14px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.milestone.active strong{color:#f8dfab}
+.road-role{font-size:12px;color:var(--muted);line-height:1.4}
+.road-detail{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;align-items:center;gap:25px;padding:28px}
+.road-detail h3{font-size:22px;letter-spacing:-.03em;font-weight:600;margin:6px 0}
+.road-highlight strong{display:block;color:#f0d7a2;font:23px/1.3 var(--mono);letter-spacing:-.04em}
+.road-highlight span{color:var(--muted);font-size:12px}
+@media(min-width:761px) and (max-height:800px){
+  .battle-card{padding:13px;min-height:185px}
+  .battle-card .card-top{margin-bottom:8px}
+  .battle-card .card-subtitle{margin-bottom:9px}
+  .battle-card .tags{margin-top:8px}
+  .section-heading{margin-bottom:13px}
+  .deck-filters{margin-bottom:12px}
+  .deck-note{margin-top:9px}
+}
+@media(max-width:1100px){
+  .nav-shell{gap:9px}
+  .section-nav a{padding:7px 9px}
+  .battle-card{padding:15px}
+  .battle-card .card-title{font-size:15px}
+  .battle-card .card-metric{font-size:13px}
+  .deck-count{display:none}
+  .arena{gap:14px;padding:17px}
+}
+@media(max-width:940px){
+  .battle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .battle-card .card-title{font-size:17px}
+  .battle-card .card-metric{font-size:15px}
+  .road-detail{grid-template-columns:1fr 1fr}
+  .road-detail .external{justify-self:start}
+}
+@media(max-width:760px),(max-height:600px){
+  .section-nav a{padding-inline:8px}
+  .section-heading{margin-top:10px}
+  .arena{grid-template-columns:1fr}
+  .arena-monitor{padding:18px}
+  .road{overflow-x:auto;grid-template-columns:repeat(5,minmax(130px,1fr));padding-bottom:8px;scrollbar-width:thin}
+  .road:before{left:65px;right:auto;width:calc(max(100%,682px) - 130px)}
+  .road-detail{gap:17px}
+  .slide-title{font-size:32px}
+  .track{touch-action:pan-y pinch-zoom}
+}
+@media(max-width:480px){
+  .brand small{font-size:9px}
+  .section-nav a{font-size:10.5px;padding:5px 4px}
+  .section-heading{gap:10px}
+  .section-heading h2,.section-heading .slide-title{font-size:29px}
+  .section-heading p{font-size:11px}
+  .average{padding:8px;gap:6px}
+  .average strong{font-size:17px}
+  .average .elixir{width:20px;height:25px}
+  .deck-filters{gap:5px}
+  .deck-filters button{font-size:10px;padding:6px 9px}
+  .battle-grid{gap:8px}
+  .battle-card{padding:13px 11px;min-height:205px}
+  .battle-card .card-title{font-size:15px}
+  .battle-card .card-metric{font-size:13px}
+  .battle-card .measure{font-size:10px}
+  .battle-card .card-subtitle{font-size:10px}
+  .battle-card .rarity{font-size:8px}
+  .battle-card .tag{font-size:8px}
+  .road-detail{grid-template-columns:1fr;padding:21px}
+  .arena-label{font-size:9px}
+  .arena-label svg{width:12px}
+  .arena-monitor .latency{font-size:37px}
+}
+@media(prefers-reduced-motion:reduce){.battle-grid{animation:none}}
+
+@media(max-width:760px),(max-height:600px){.road{touch-action:pan-x pan-y pinch-zoom}}
+@media(max-width:365px){.battle-card .tags{gap:3px}.battle-card .card-metric{overflow-wrap:anywhere}.section-heading .slide-title{font-size:26px}}

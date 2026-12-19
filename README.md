@@ -1,6 +1,6 @@
 # Kautilya Manyam | Portfolio
 
-A responsive obsidian glass portfolio with horizontal navigation and expandable details built with Next.js App Router, TypeScript, Tailwind CSS, Lucide and self-hosted fonts.
+A responsive obsidian glass portfolio with five horizontal slides, a filterable eight-card deck, an interactive telemetry simulation, a timeline and expandable details built with Next.js App Router, TypeScript, Tailwind CSS, Lucide and self-hosted fonts.
 
 ## Local preview
 
@@ -32,7 +32,9 @@ The repository also publishes the generated static export from `main /docs`. To 
 ## Editing
 
 - `app/profile.ts`: project descriptions, metrics, contact information, experience and skills.
-- `app/page.tsx`: page layout.
+- `app/page.tsx` and `components/Deck.tsx`: page layout and interactions.
+- `components/battle-data.ts`: card categories, editorial elixir ratings, rarity and architectural notes.
+- `components/Arena.tsx`: browser simulation referenced to reported benchmark results.
 - `app/globals.css`: visual theme, layout and responsive styling.
 - `public/resume.pdf`: public, downloadable SWE résumé. Replace when updated.
 

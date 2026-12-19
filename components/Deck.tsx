@@ -2,26 +2,19 @@
 
 import type { ReactNode, PointerEvent, TouchEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, X, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X, MapPin, Trophy } from "lucide-react";
 import { contact, experience, loadout, projects } from "../app/profile";
 import { CopyEmail } from "./CopyEmail";
+import { Arena } from "./Arena";
+import { battleCards, categories, roleHighlights, road, type Detail } from "./battle-data";
 
 const slides = [
   { id: "top", label: "Overview" },
+  { id: "projects", label: "Deck" },
+  { id: "arena", label: "Arena" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
 ] as const;
-
-const highlights = [
-  ["Incoming", "Innovation team"],
-  ["200+ students", "30% lower load time"],
-  ["Driverless Formula SAE", "C++ sensor & telemetry"],
-  ["325K+ forecasts", "125 models benchmarked"],
-  ["6-person team", "30% better volatility detection"],
-];
-
-type Detail = { kind: "experience" | "project"; index: number };
 
 function spotlight(event: PointerEvent<HTMLElement>) {
   if (event.pointerType !== "mouse") return;
@@ -34,10 +27,55 @@ function Tags({ items }: { items: readonly string[] }) {
   return <div className="tags">{items.map(item => <span className="tag" key={item}>{item}</span>)}</div>;
 }
 
-function Card({ title, children, onClick }: { title: string; children: ReactNode; onClick: () => void }) {
-  return <button type="button" className="glass detail-card" aria-label={`View ${title}`} aria-haspopup="dialog" onClick={onClick} onPointerMove={spotlight}>
-    {children}<ArrowUpRight className="card-arrow" size={19} aria-hidden="true"/>
-  </button>;
+function Elixir({ cost }: { cost?: number }) {
+  return <span className="elixir" aria-label={cost === undefined ? "Elixir" : `${cost} elixir`}><svg viewBox="0 0 32 37" aria-hidden="true"><path d="M16 1C12 9 2 17 2 23a14 14 0 0 0 28 0C30 17 20 9 16 1Z" fill="#7346a1" stroke="#cc9bff" strokeWidth="1.2"/><path d="M16 5C11 12 6 17 5 22" stroke="#e4c8ff" opacity=".45" strokeLinecap="round" strokeWidth="2" fill="none"/></svg>{cost !== undefined && <b>{cost}</b>}</span>;
+}
+
+function BattleGrid({ onOpen }: { onOpen: (detail: Detail) => void }) {
+  const [filter, setFilter] = useState<(typeof categories)[number]>("All Deck");
+  const cards = battleCards.filter(card => filter === "All Deck" || card.category === filter);
+  const average = cards.reduce((total, card) => total + card.cost, 0) / cards.length;
+  return <>
+    <div className="section-heading battle-heading">
+      <div><h2 className="slide-title">Battle deck<span>.</span></h2><p>Selected projects & engineering experience</p></div>
+      <div className="average glass"><Elixir/><div><span>Avg. elixir</span><strong aria-live="polite">{average.toFixed(1)}</strong></div><span className="deck-count">{cards.length} / 8 cards</span></div>
+    </div>
+    <div className="deck-filters" role="group" aria-label="Filter battle deck">{categories.map(category => <button key={category} aria-pressed={filter === category} onClick={() => setFilter(category)}>{category}</button>)}</div>
+    <div className="battle-grid" key={filter}>
+      {cards.map(card => <button key={card.title} type="button" className={`glass detail-card battle-card rarity-${card.rarity.toLowerCase()}`} aria-label={`View ${card.title}`} aria-haspopup="dialog" onClick={() => onOpen(card.detail)} onPointerMove={spotlight}>
+        <span className="card-top"><Elixir cost={card.cost}/><span className="rarity">{card.rarity}</span><ArrowUpRight size={17} className="inspect-arrow"/></span>
+        <span className="card-title">{card.title}</span>
+        <span className="card-subtitle">{card.field}</span>
+        <span className="card-metric">{card.metric}</span><span className="measure">{card.measure}</span>
+        <Tags items={card.stack}/>
+      </button>)}
+    </div>
+    <p className="deck-note">Elixir represents estimated engineering complexity on a 1–5 scale.</p>
+  </>;
+}
+
+function TrophyRoad({ onOpen }: { onOpen: (detail: Detail) => void }) {
+  const [selected, setSelected] = useState(1);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const current = hovered ?? selected;
+  const job = experience[current];
+  const highlight = roleHighlights[current];
+  return <>
+    <div className="section-heading"><div><h2 className="slide-title">Experience<span>.</span></h2><p>Engineering & research milestones</p></div><Trophy className="road-trophy" size={23}/></div>
+    <ol className="road">
+      {road.map(i => <li key={i}><button className={current === i ? "milestone active" : "milestone"} aria-pressed={selected === i} onClick={() => { setSelected(i); setHovered(null); }} onMouseEnter={() => setHovered(i)} onMouseLeave={() => setHovered(null)}>
+        <span className="road-date">{experience[i].date}</span>
+        <span className="road-marker"><Trophy size={14}/></span>
+        <strong>{roleHighlights[i].name}</strong>
+        <span className="road-role">{experience[i].role}</span>
+      </button></li>)}
+    </ol>
+    <article className="glass road-detail">
+      <div><p className="metadata">{job.date}{job.incoming && " · Incoming"}</p><h3>{job.company}</h3><p className="road-role">{job.role}</p></div>
+      <div className="road-highlight"><strong>{highlight.metric}</strong><span>{highlight.measure}</span></div>
+      <button className="external" aria-label={`View ${job.company}`} onClick={() => onOpen({kind:"experience",index:current})}>View details <ArrowUpRight size={15}/></button>
+    </article>
+  </>;
 }
 
 function DetailDialog({ detail, dialog, onClose }: {
@@ -45,6 +83,7 @@ function DetailDialog({ detail, dialog, onClose }: {
 }) {
   const job = detail?.kind === "experience" ? experience[detail.index] : undefined;
   const project = detail?.kind === "project" ? projects[detail.index] : undefined;
+  const card = battleCards.find(card => card.detail.kind === detail?.kind && card.detail.index === detail.index);
   return <dialog ref={dialog} className="detail-dialog" aria-labelledby="detail-title" onClose={onClose}
     onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
     <div className="dialog-panel">
@@ -54,6 +93,7 @@ function DetailDialog({ detail, dialog, onClose }: {
         <h2 id="detail-title">{job.company}</h2>
         <p className="dialog-subtitle">{job.role}</p>
         <ul className="detail-points">{job.points.map(point => <li key={point}>{point}</li>)}</ul>
+        {card && <div className="architecture"><h3>Architecture</h3><p>{card.architecture}</p></div>}
         {job.href && <a className="external" href={job.href}>Source <ArrowUpRight size={15}/></a>}
       </>}
       {project && <>
@@ -61,6 +101,7 @@ function DetailDialog({ detail, dialog, onClose }: {
         <h2 id="detail-title">{project.title}</h2>
         <p className="dialog-description">{project.description}</p>
         <div className="dialog-metric"><strong>{project.metric}</strong><span>{project.measure}</span></div>
+        {card && <div className="architecture"><h3>Architecture</h3><p>{card.architecture}</p></div>}
         <Tags items={project.stack}/>
         {project.links && <div className="external-links">{project.links.map(link => <a className="external" href={link.href} key={link.href}>{link.label}<ArrowUpRight size={15}/></a>)}</div>}
       </>}
@@ -204,14 +245,14 @@ export function Deck({ resume, socials, compactSocials }: { resume: ReactNode; s
   return <div className="deck">
     <a className="skip" href="#main" onClick={() => document.getElementById("main")?.focus()}>Skip to content</a>
     <header className="topbar"><div className="nav-shell">
-      <a className="brand" href="#top" onClick={event => navLink(event, 0)}>Kautilya<span> Manyam</span></a>
+      <a className="brand" href="#top" onClick={event => navLink(event, 0)}>Kautilya<span> Manyam</span><small>Georgia Tech CS · Atlanta, GA</small></a>
       <nav className="section-nav" aria-label="Sections">
         {slides.map((slide, i) => <a key={slide.id} href={`#${slide.id}`} aria-current={active === i ? "page" : undefined} onClick={event => navLink(event, i)}>{slide.label}</a>)}
       </nav>
-      <nav className="nav-actions" aria-label="Contact and résumé">{compactSocials}{resume}</nav>
+      <nav className="nav-actions" aria-label="Contact and résumé">{compactSocials}<CopyEmail compact/>{resume}</nav>
     </div></header>
     <main id="main" className="stage" ref={stage} tabIndex={-1} onTouchStart={event => {
-      touch.current = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+      touch.current = event.touches.length === 1 && !(event.target instanceof Element && event.target.closest(".road")) ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
     }} onTouchEnd={touchEnd} onTouchCancel={() => { touch.current = null; }}>
       <div className="track" style={{ "--slide": active } as React.CSSProperties}>
         <section className="slide" id="top" aria-labelledby="name" inert={!mobile && active !== 0}>
@@ -220,7 +261,7 @@ export function Deck({ resume, socials, compactSocials }: { resume: ReactNode; s
               <h1 id="name">Kautilya<br/>Manyam<span>.</span></h1>
               <p className="role">Software Engineer <span>/</span> Machine Learning Engineer</p>
               <p className="intro">I study computer science at Georgia Tech, where I build forecasting tools for hospitals and sensor software for a driverless race car. In spring 2027, I’m joining Delta Air Lines to research AI agent protocols.</p>
-              <div className="quick-actions">{resume}{socials}</div>
+              <div className="quick-actions"><a className="resume" href="#projects" onClick={event => navLink(event, 1)}>View battle deck <ArrowRight size={15}/></a>{socials}</div>
             </div>
             <dl className="overview-facts">
               <div className="glass education"><dt>Education</dt><dd>Georgia Tech</dd><span>B.S. Computer Science</span></div>
@@ -230,35 +271,16 @@ export function Deck({ resume, socials, compactSocials }: { resume: ReactNode; s
             </dl>
           </div>
         </section>
-        <section className="slide" id="experience" aria-labelledby="experience-title" inert={!mobile && active !== 1}>
-          <div className="slide-inner">
-            <h2 className="slide-title" id="experience-title">Experience<span>.</span></h2>
-            <div className="experience-grid">
-              {experience.map((job, i) => <Card key={job.company} title={job.company} onClick={() => open({ kind: "experience", index: i })}>
-                <span className="metadata">{job.date}</span>
-                <span className="card-title">{job.company}</span>
-                <span className="card-subtitle">{job.role}</span>
-                <span className="card-metric">{highlights[i][0]}</span>
-                <span className="measure">{highlights[i][1]}</span>
-              </Card>)}
-            </div>
-          </div>
+        <section className="slide" id="projects" aria-label="Battle deck" inert={!mobile && active !== 1}>
+          <div className="slide-inner battle-inner"><BattleGrid onOpen={open}/></div>
         </section>
-        <section className="slide" id="projects" aria-labelledby="projects-title" inert={!mobile && active !== 2}>
-          <div className="slide-inner">
-            <h2 className="slide-title" id="projects-title">Selected projects<span>.</span></h2>
-            <div className="project-grid">
-              {projects.map((project, i) => <Card key={project.title} title={project.title} onClick={() => open({ kind: "project", index: i })}>
-                <span className="metadata">{project.field}</span>
-                <span className="card-title">{project.title}</span>
-                <span className="card-metric">{project.metric}</span>
-                <span className="measure">{project.measure}</span>
-                <Tags items={project.stack}/>
-              </Card>)}
-            </div>
-          </div>
+        <section className="slide" id="arena" aria-label="Arena telemetry" inert={!mobile && active !== 2}>
+          <div className="slide-inner"><Arena/></div>
         </section>
-        <section className="slide" id="skills" aria-labelledby="skills-title" inert={!mobile && active !== 3}>
+        <section className="slide" id="experience" aria-label="Experience" inert={!mobile && active !== 3}>
+          <div className="slide-inner"><TrophyRoad onOpen={open}/></div>
+        </section>
+        <section className="slide" id="skills" aria-labelledby="skills-title" inert={!mobile && active !== 4}>
           <div className="slide-inner">
             <h2 className="slide-title" id="skills-title">Technical skills<span>.</span></h2>
             <div className="skill-grid">
@@ -273,7 +295,7 @@ export function Deck({ resume, socials, compactSocials }: { resume: ReactNode; s
     </main>
     <footer className="progress-bar"><div className="progress-shell">
       <button className="step" type="button" aria-label="Previous slide" disabled={active === 0} onClick={() => go(active - 1)}><ArrowLeft size={19}/><span>Previous</span></button>
-      <div className="progress-center"><div className="dots" aria-label="Slide selection">{slides.map((slide, i) => <button key={slide.id} aria-label={`Go to ${slide.label}`} aria-current={active === i ? "step" : undefined} onClick={() => go(i)}><span/></button>)}</div><span className="counter" aria-live="polite">0{active + 1} / 04</span></div>
+      <div className="progress-center"><div className="dots" aria-label="Slide selection">{slides.map((slide, i) => <button key={slide.id} aria-label={`Go to ${slide.label}`} aria-current={active === i ? "step" : undefined} onClick={() => go(i)}><span/></button>)}</div><span className="counter" aria-live="polite">0{active + 1} / 0{slides.length}</span></div>
       <button className="step next" type="button" aria-label="Next slide" disabled={active === slides.length - 1} onClick={() => go(active + 1)}><span>Next</span><ArrowRight size={19}/></button>
     </div></footer>
     <DetailDialog detail={detail} dialog={dialog} onClose={() => document.documentElement.classList.remove("modal-open")}/>
