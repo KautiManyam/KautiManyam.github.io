@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 const phrases = [
+  "CS at Georgia Tech · AI Engineering Intern at Delta Air Lines, Spring 2027.",
   "building low-latency C++ systems.",
   "scaling distributed data pipelines.",
   "shipping real-time AI agent workflows.",
@@ -29,7 +30,7 @@ export function TypingIntro({ active = true }: { active?: boolean }) {
         timer = setTimeout(tick, 260);
       } else if (!deleting && length === current.length) {
         deleting = true;
-        timer = setTimeout(tick, 2600);
+        timer = setTimeout(tick, phrase === 0 ? 3600 : 2400);
       } else {
         timer = setTimeout(tick, deleting ? 28 : 46);
       }
@@ -38,10 +39,10 @@ export function TypingIntro({ active = true }: { active?: boolean }) {
     function start() {
       clearTimeout(timer);
       phrase = 0;
-      length = phrases[0].length;
-      deleting = true;
-      setText(phrases[0]);
-      if (active && !motion.matches) timer = setTimeout(tick, 2800);
+      length = 0;
+      deleting = false;
+      setText(motion.matches ? phrases[0] : "");
+      if (active && !motion.matches) timer = setTimeout(tick, 90);
     }
     start();
     motion.addEventListener("change", start);
@@ -49,7 +50,7 @@ export function TypingIntro({ active = true }: { active?: boolean }) {
   }, [active]);
 
   return <div className="type-line">
-    <span className="sr-only">Building low-latency C++ systems, scaling distributed data pipelines, shipping real-time AI agent workflows, and writing sensor telemetry for driverless race cars.</span>
+    <span className="sr-only">CS at Georgia Tech · AI Engineering Intern at Delta Air Lines, Spring 2027. Building low-latency C++ systems, scaling distributed data pipelines, shipping real-time AI agent workflows, and writing sensor telemetry for driverless race cars.</span>
     <span aria-hidden="true">{text}<span className="typing-cursor">|</span></span>
   </div>;
 }

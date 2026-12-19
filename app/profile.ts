@@ -7,8 +7,8 @@ export const contact = {
 
 export const experience = [
   {
-    company: "Delta Air Lines", role: "AI Engineering Intern", date: "Jan – Apr 2027", incoming: true,
-    points: ["Selected for Delta’s Innovation team to research LLM agent protocols during a spring 2027 internship."],
+    company: "Delta Air Lines", role: "AI Engineering Intern", date: "Jan – Apr 2027",
+    points: ["AI Engineering Intern on Delta’s Innovation team for spring 2027, with a research focus on LLM agent protocols."],
   },
   {
     company: "LearnerSnapshot", role: "Software Engineering Intern", date: "Jun – Sep 2025",
