@@ -1,6 +1,6 @@
 # Kautilya Manyam | Portfolio
 
-A responsive engineering portfolio with interactive system architecture diagrams, measured project results, expandable experience and a linked technical stack built with Next.js App Router, TypeScript, Tailwind CSS, Lucide and self-hosted fonts.
+A responsive four-view engineering portfolio with a command palette, interactive architecture inspectors, measured project results, expandable experience and a linked technical stack built with Next.js App Router, TypeScript, Tailwind CSS, Lucide and self-hosted fonts.
 
 ## Local preview
 
@@ -35,6 +35,7 @@ The repository also publishes the generated static export from `main /docs`. To 
 - `app/page.tsx` and `components/Portfolio.tsx`: page layout, experience and technology connections.
 - `components/Architecture.tsx`: interactive architecture and benchmark comparisons.
 - `components/TypingIntro.tsx`: introductory typing animation.
+- `components/CommandPalette.tsx`: searchable keyboard-driven navigation.
 - `app/globals.css`: visual theme, layout and responsive styling.
 - `public/resume.pdf`: public, downloadable SWE résumé. Replace when updated.
 

@@ -6,9 +6,10 @@ const phrases = [
   "building low-latency C++ systems.",
   "scaling distributed data pipelines.",
   "shipping real-time AI agent workflows.",
+  "writing sensor telemetry for driverless race cars.",
 ];
 
-export function TypingIntro() {
+export function TypingIntro({ active = true }: { active?: boolean }) {
   const [text, setText] = useState(phrases[0]);
 
   useEffect(() => {
@@ -40,15 +41,15 @@ export function TypingIntro() {
       length = phrases[0].length;
       deleting = true;
       setText(phrases[0]);
-      if (!motion.matches) timer = setTimeout(tick, 2800);
+      if (active && !motion.matches) timer = setTimeout(tick, 2800);
     }
     start();
     motion.addEventListener("change", start);
     return () => { clearTimeout(timer); motion.removeEventListener("change", start); };
-  }, []);
+  }, [active]);
 
   return <div className="type-line">
-    <span className="sr-only">Building low-latency C++ systems, scaling distributed data pipelines, and shipping real-time AI agent workflows.</span>
+    <span className="sr-only">Building low-latency C++ systems, scaling distributed data pipelines, shipping real-time AI agent workflows, and writing sensor telemetry for driverless race cars.</span>
     <span aria-hidden="true">{text}<span className="typing-cursor">|</span></span>
   </div>;
 }

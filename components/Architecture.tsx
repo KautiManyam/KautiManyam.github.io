@@ -93,3 +93,13 @@ export function NFLDiagram() {
     <NodeNote>{mode ? "Kafka ingestion and distributed PySpark feature extraction shorten the weekly processing cycle." : "The original weekly batch took about five hours per slate."}</NodeNote>
   </div>;
 }
+
+export function SimplePipeline({ label, steps }: { label: string; steps: string[] }) {
+  const [selected, setSelected] = useState(0);
+  return <div className="diagram simple-pipeline">
+    <div className="diagram-head"><span className="diagram-label">{label}</span></div>
+    <div className="flow" style={{"--nodes":steps.length} as React.CSSProperties}>
+      {steps.map((step,i)=><div className="flow-step" key={step}><button className={`flow-node ${i===selected?"node-selected":"path-active"}`} aria-pressed={i===selected} onClick={()=>setSelected(i)} onFocus={()=>setSelected(i)}><span>{step}</span></button>{i<steps.length-1&&<ArrowRight size={15} className="connector connector-active"/>}</div>)}
+    </div>
+  </div>;
+}
