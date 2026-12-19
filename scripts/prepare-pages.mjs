@@ -1,10 +1,6 @@
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { cp, rm, writeFile } from "node:fs/promises";
 
-const root = new URL('../', import.meta.url);
-const output = new URL('docs/', root);
-rmSync(output, { recursive: true, force: true });
-mkdirSync(output, { recursive: true });
-cpSync(new URL('dist/', root), output, { recursive: true });
-writeFileSync(new URL('.nojekyll', output), '');
-console.log(`GitHub Pages files prepared in ${fileURLToPath(output)}`);
+const docs = new URL("../docs/", import.meta.url);
+await rm(docs, { recursive: true, force: true });
+await cp(new URL("../out/", import.meta.url), docs, { recursive: true });
+await writeFile(new URL(".nojekyll", docs), "");
