@@ -1,6 +1,6 @@
-import { FileText, Mail } from "lucide-react";
+import { FileText } from "lucide-react";
 import { contact } from "./profile";
-import { Deck } from "../components/Deck";
+import { Portfolio } from "../components/Portfolio";
 
 function LinkedInIcon() {
   return <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h3v12H4zM5.5 3a1.9 1.9 0 1 0 0 3.8A1.9 1.9 0 0 0 5.5 3ZM10 9h3v1.7c.8-1.2 2-2 3.9-2 3 0 4.1 1.9 4.1 5.2V21h-3v-6.6c0-1.9-.5-3-2.1-3-1.9 0-2.8 1.4-2.8 3.3V21H10Z"/></svg>;
@@ -11,15 +11,14 @@ function GitHubIcon() {
 const social = [
   { label: "GitHub", href: contact.github, icon: <GitHubIcon/> },
   { label: "LinkedIn", href: contact.linkedin, icon: <LinkedInIcon/> },
-  { label: "Email", href: "mailto:" + contact.email, icon: <Mail size={17}/> },
 ];
 function SocialLinks({ compact = false }: { compact?: boolean }) {
-  return social.filter(item => !compact || item.label !== "Email").map(({label,href,icon}) => <a key={label} className={compact ? "icon-link" : "text-action"} href={href} aria-label={label} title={label}>{icon}{!compact && label}</a>);
+  return social.map(({label,href,icon}) => <a key={label} className={compact ? "icon-link" : "text-action"} href={href} aria-label={label} title={label}>{icon}{!compact && label}</a>);
 }
 function ResumeLink() {
   return <a href={contact.resume} className="resume"><FileText size={15}/> Resume.pdf</a>;
 }
 
 export default function Page() {
-  return <Deck resume={<ResumeLink/>} socials={<SocialLinks/>} compactSocials={<SocialLinks compact/>}/>;
+  return <Portfolio resume={<ResumeLink/>} socials={<SocialLinks/>} compactSocials={<SocialLinks compact/>}/>;
 }

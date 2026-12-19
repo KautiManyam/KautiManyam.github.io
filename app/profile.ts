@@ -79,7 +79,7 @@ export const projects: Project[] = [
     links: [{ label: "Source", href: contact.github + "/Dengue-Fever-Nowcasting-for-India" }],
   },
 ];
-export const loadout = [
+export const technicalStack = [
   ["Languages", ["Python", "Java", "C++", "TypeScript", "JavaScript", "SQL", "C", "C#", "Bash", "HTML/CSS"]],
   ["ML & AI", ["PyTorch", "scikit-learn", "TensorFlow", "Hugging Face", "LangGraph", "pandas"]],
   ["Web & backend", ["React", "Next.js", "Tailwind CSS", "Node.js", "FastAPI", "Spring Boot", "REST APIs"]],
