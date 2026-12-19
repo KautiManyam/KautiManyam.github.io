@@ -1,6 +1,6 @@
 # Kautilya Manyam | Portfolio
 
-A responsive dark tactical portfolio built with Next.js App Router, TypeScript, Tailwind CSS, Lucide and self-hosted fonts.
+A responsive obsidian glass portfolio with horizontal navigation and expandable details built with Next.js App Router, TypeScript, Tailwind CSS, Lucide and self-hosted fonts.
 
 ## Local preview
 
