@@ -19,8 +19,8 @@ export function CircuitBackdrop() {
     <svg viewBox={TRACK_VIEWBOX} preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id="cb-grad" x1="40" y1="0" x2="370" y2="220" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#06B6D4"/>
-          <stop offset="1" stopColor="#A855F7"/>
+          <stop offset="0" className="stop-a"/>
+          <stop offset="1" className="stop-b"/>
         </linearGradient>
       </defs>
       <path d={TRACK_PATH} className="cb-kerb"/>

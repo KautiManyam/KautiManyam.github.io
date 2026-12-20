@@ -37,7 +37,7 @@ The repository also publishes the generated static export from `main /docs`. To 
 - `components/TypingLine.tsx`: the "Building …" typewriter line.
 - `components/CircuitBackdrop.tsx`: faint circuit background with the scroll-drawn racing line. `components/track.ts`: geometry and scroll progress.
 - `components/Architecture.tsx`: static architecture flow in project detail views. `components/CommandPalette.tsx`: ⌘K navigation.
-- `app/globals.css`: theme, layout and responsive styling.
+- `app/globals.css`: theme (colour variables at the top of `:root`: graphite, signal red, purple for headline metrics, green for current roles), broadcast-style section headings, timing tower, layout and responsive styling.
 - `public/resume.pdf`: downloadable résumé.
 
 Run `npm run build` and `npm run typecheck` before deploying.

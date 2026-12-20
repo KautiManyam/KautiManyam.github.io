@@ -8,6 +8,7 @@ import { ArchFlow, type Step } from "./Architecture";
 import { CommandPalette, type Command } from "./CommandPalette";
 import { LightsOut } from "./LightsOut";
 import { CircuitBackdrop } from "./CircuitBackdrop";
+import { onScrollFrame } from "./track";
 
 const sections = [
   { id: "experience", title: "Experience" },
@@ -40,6 +41,14 @@ const systems: { index: number; key: string; featured: boolean; steps: Step[]; n
 ];
 const featured = systems.filter(s => s.featured);
 const more = systems.filter(s => !s.featured);
+
+// Hero timing tower.
+const tower: { label: string; name: string; detail: string; value: string; unit: string; tone?: string; className?: string }[] = [
+  { label: "Education", name: "Georgia Tech CS", detail: "Class of ’28", value: "3.89", unit: "GPA", tone: "purple" },
+  { label: "Internship", name: "Delta Air Lines", detail: "AI Engineering", value: "AI ENG", unit: "Spring ’27" },
+  { label: "Racing", name: "HyTech Racing", detail: "Driverless FSAE", value: "C++", unit: "Telemetry", className: "tt-racing" },
+  { label: "Research", name: "GT ML research", detail: "Forecasting", value: "125", unit: "Models" },
+];
 
 // Experience order: most notable first.
 const roleOrder = [0, 2, 3, 4, 1];
@@ -134,6 +143,16 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
     return () => observer.disconnect();
   }, []);
 
+  // Mark the nav link for the section in view.
+  useEffect(() => onScrollFrame(() => {
+    let current = -1;
+    sections.forEach((s, i) => { const el = document.getElementById(s.id); if (el && el.getBoundingClientRect().top < 160) current = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
+    document.querySelectorAll<HTMLAnchorElement>(".section-nav a").forEach((a, i) => {
+      if (i === current) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+  }), []);
+
   function replayLights() {
     scrollTo({ top: 0, behavior: "instant" });
     dispatchEvent(new Event("km:replay"));
@@ -149,7 +168,7 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
     { id: "linkedin", title: "LinkedIn", category: "Link", run: () => { location.href = contact.linkedin; } },
     ...systems.map(s => ({ id: `project-${s.key}`, title: projects[s.index].title, category: "Project", keywords: projects[s.index].stack.join(" "), run: () => inspect(s.index) })),
   ];
-  const copyButton = <button type="button" className="text-action" onClick={() => void copyEmail()}>{toast === "Email copied" ? <Check size={15}/> : <Copy size={15}/>} Copy email</button>;
+  const copyButton = <button type="button" className="text-action" onClick={() => void copyEmail()}>{toast === "Email copied" ? <Check size={15}/> : <Copy size={15}/>}<span className="copy-label">Copy email</span></button>;
   const paletteButton = <button type="button" className="shortcut" aria-label="Open command palette" onClick={() => openModal({ kind: "command" })}><Search size={14}/><kbd>⌘ K</kbd></button>;
 
   return <>
@@ -173,12 +192,14 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
           <div className="launch"><TypingLine/></div>
           <div className="quick-actions launch">{resume}{socials}{copyButton}</div>
         </div>
-        <dl className="timing-strip launch">
-          <div><dt>Education</dt><dd><b>Georgia Tech CS</b> · 3.89 GPA · Class of ’28</dd></div>
-          <div><dt>Internship</dt><dd><b>Delta Air Lines</b> · AI Engineering, Spring ’27</dd></div>
-          <div><dt>Racing</dt><dd><b>HyTech Racing</b> · C++ telemetry, driverless FSAE</dd></div>
-          <div><dt>Research</dt><dd><b>GT ML research</b> · 125 forecasting models benchmarked</dd></div>
-        </dl>
+        <div className="timing-strip launch">
+          <p className="tt-head" aria-hidden="true"><span>Timing</span><span>Atlanta, GA</span></p>
+          <dl>{tower.map((row, i) => <div key={row.label} className={row.className}>
+            <span className="tt-pos" aria-hidden="true">{i + 1}</span>
+            <dt>{row.label}</dt><dd><b>{row.name}</b> · {row.detail}</dd>
+            <span className={`tt-gap ${row.tone ?? ""}`}><b>{row.value}</b><small>{row.unit}</small></span>
+          </div>)}</dl>
+        </div>
       </section>
 
       <div className="shell">
