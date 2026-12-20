@@ -45,6 +45,13 @@ export function LightsOut() {
     return clear;
   }, [run]);
 
+  // The nav's "00 Start" button replays the sequence from anywhere on the page.
+  useEffect(() => {
+    const onReplay = () => run(true);
+    addEventListener("km:replay", onReplay);
+    return () => removeEventListener("km:replay", onReplay);
+  }, [run]);
+
   // Any key skips while the lights are showing.
   useEffect(() => {
     if (phase !== "running") return;

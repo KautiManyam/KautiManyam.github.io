@@ -33,10 +33,13 @@ The repository also publishes the generated static export from `main /docs`. To 
 
 - `app/profile.ts`: projects (domain tag, card impact line, modal bullets, SWE/ML tags), experience, skills, contact.
 - `components/Portfolio.tsx`: page layout, project filter, experience timeline, stack, contact.
+- `components/HeroType.tsx`: hero typewriter (name, role line, then the "Building …" loop).
+- `components/SystemInspector.tsx`: on-page featured system inspector (animated data flow, before/after latency charts). Numbers come from the project write-ups.
+- `components/StintTimeline.tsx`: stint chart at the top of Experience.
 - `components/LightsOut.tsx`: F1 start-light intro (about 1.3 s, once per session, click or any key skips).
-- `components/CircuitBackdrop.tsx`: shaded circuit background with the scroll-drawn racing line. `components/track.ts`: circuit geometry.
+- `components/CircuitBackdrop.tsx`: shaded circuit background with the scroll-drawn racing line, turn markers and sector lights. `components/CircuitMinimap.tsx`: floating minimap + lap HUD. `components/track.ts`: circuit geometry, sector map and shared scroll progress.
 - `components/Architecture.tsx`: interactive architecture diagrams inside the project modals.
-- `components/TypingIntro.tsx`: hero typewriter line. `components/CommandPalette.tsx`: ⌘K navigation.
+- `components/CommandPalette.tsx`: ⌘K navigation.
 - `app/globals.css`: theme, layout and responsive styling.
 - `public/resume.pdf`: downloadable résumé.
 
