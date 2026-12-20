@@ -31,14 +31,12 @@ The repository also publishes the generated static export from `main /docs`. To 
 
 ## Editing
 
-- `app/profile.ts`: projects, experience (with SWE/ML tags and dates for the stint chart), skills, contact, Team Radio quotes.
-- `components/Portfolio.tsx`: page layout, Engineer view filter, project grid, experience, stack, contact.
-- `components/TrackTelemetry.tsx`: hero simulated-lap telemetry panel.
-- `components/LightsOut.tsx`: F1 start-light intro (once per session; replay from the hero gantry).
-- `components/LapHud.tsx`: scroll-driven lap progress HUD. `components/track.ts`: shared circuit geometry.
-- `components/StintChart.tsx`, `components/TeamRadio.tsx`: experience timeline and principles carousel.
-- `components/Architecture.tsx`, `components/Telemetry.tsx`: inspector diagrams and in-card benchmark visuals.
-- `components/CommandPalette.tsx`: ⌘K navigation.
+- `app/profile.ts`: projects (domain tag, card impact line, modal bullets, SWE/ML tags), experience, skills, contact.
+- `components/Portfolio.tsx`: page layout, project filter, experience timeline, stack, contact.
+- `components/LightsOut.tsx`: F1 start-light intro (about 1.3 s, once per session, click or any key skips).
+- `components/CircuitBackdrop.tsx`: shaded circuit background with the scroll-drawn racing line. `components/track.ts`: circuit geometry.
+- `components/Architecture.tsx`: interactive architecture diagrams inside the project modals.
+- `components/TypingIntro.tsx`: hero typewriter line. `components/CommandPalette.tsx`: ⌘K navigation.
 - `app/globals.css`: theme, layout and responsive styling.
 - `public/resume.pdf`: downloadable résumé.
 

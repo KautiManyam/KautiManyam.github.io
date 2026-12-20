@@ -5,8 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 // F1 start sequence: five lights illuminate one by one, then all go out together.
 // The `intro` class on <html> (set by an inline script before paint) holds hero content
 // back until lights out. Without JS, or with reduced motion, nothing is hidden.
-const STEP = 300;
-const HOLD = 520;
+// About 1.3 s in total: lights at 170 ms intervals, a short hold, then out.
+const STEP = 170;
+const HOLD = 300;
 
 export function LightsOut() {
   const [lit, setLit] = useState(0);
@@ -22,14 +23,20 @@ export function LightsOut() {
     if (replay) document.documentElement.classList.add("intro", "intro-replay");
     setPhase("running");
     setLit(0);
-    for (let i = 1; i <= 5; i++) timers.current.push(setTimeout(() => setLit(i), 150 + STEP * i));
+    for (let i = 1; i <= 5; i++) timers.current.push(setTimeout(() => setLit(i), 60 + STEP * i));
     timers.current.push(setTimeout(() => {
       setLit(0);
       setPhase("out");
       release();
       try { sessionStorage.setItem("km-lights", "1"); } catch {}
       timers.current.push(setTimeout(() => document.documentElement.classList.remove("intro-replay"), 1200));
-    }, 150 + STEP * 5 + HOLD));
+    }, 60 + STEP * 5 + HOLD));
+  }, []);
+
+  const skip = useCallback(() => {
+    clear(); setLit(0); setPhase("out"); release();
+    document.documentElement.classList.remove("intro-replay");
+    try { sessionStorage.setItem("km-lights", "1"); } catch {}
   }, []);
 
   useEffect(() => {
@@ -38,7 +45,13 @@ export function LightsOut() {
     return clear;
   }, [run]);
 
-  const skip = () => { clear(); setLit(0); setPhase("out"); release(); document.documentElement.classList.remove("intro-replay"); try { sessionStorage.setItem("km-lights", "1"); } catch {} };
+  // Any key skips while the lights are showing.
+  useEffect(() => {
+    if (phase !== "running") return;
+    const onKey = () => skip();
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [phase, skip]);
 
   return <>
   <div className="lights-stage" onClick={skip} role="presentation">
@@ -46,8 +59,7 @@ export function LightsOut() {
       <div className="lights-row" aria-hidden="true">
         {Array.from({ length: 5 }, (_, i) => <span key={i} className="light-pod"><i className={i < lit ? "on" : ""}/><i className={i < lit ? "on" : ""}/></span>)}
       </div>
-      <div className="lights-caption" aria-hidden="true"><b>KAUTILYA MANYAM</b><span>SWE / ML</span><span>GEORGIA TECH</span></div>
-      <button type="button" className="lights-skip" onClick={skip}>CLICK ANYWHERE TO SKIP</button>
+      <button type="button" className="lights-skip" onClick={skip}>Click or press any key to skip</button>
     </div>
   </div>
   <button type="button" className={`gantry gantry-${phase}`} onClick={() => run(true)}

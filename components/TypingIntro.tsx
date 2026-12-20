@@ -3,11 +3,10 @@
 import { useEffect, useState } from "react";
 
 const phrases = [
-  "low-latency C++ systems",
-  "distributed data pipelines",
-  "real-time AI agent workflows",
-  "driverless race car telemetry",
-  "ML models that survive an audit",
+  "low-latency C++ systems.",
+  "distributed data pipelines.",
+  "real-time AI agent workflows.",
+  "driverless race car telemetry.",
 ];
 
 export function TypingIntro({ active = true }: { active?: boolean }) {
@@ -49,9 +48,9 @@ export function TypingIntro({ active = true }: { active?: boolean }) {
     return () => { clearTimeout(timer); motion.removeEventListener("change", start); };
   }, [active]);
 
-  return <div className="type-line">
-    <span className="type-prefix">Building</span>
-    <span className="sr-only">Building low-latency C++ systems, distributed data pipelines, real-time AI agent workflows, driverless race car telemetry, and ML models that survive an audit.</span>
+  return <p className="type-line">
+    <span className="type-prefix">Building</span>{" "}
+    <span className="sr-only">low-latency C++ systems, distributed data pipelines, real-time AI agent workflows and driverless race car telemetry.</span>
     <span aria-hidden="true" className="type-text">{text}<span className="typing-cursor"/></span>
-  </div>;
+  </p>;
 }

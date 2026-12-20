@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#07080A" };
 
 // Runs before paint: hold the hero for the start-light sequence once per session.
-const intro = `try{if(!sessionStorage.getItem("km-lights")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},3200)}}catch(e){}`;
+const intro = `try{if(!sessionStorage.getItem("km-lights")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},2400)}}catch(e){}`;
 
 export default function Layout({ children }: Readonly<{children: React.ReactNode}>) {
   return <html lang="en" suppressHydrationWarning>
