@@ -5,9 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 // F1 start sequence: five lights illuminate one by one, then all go out together.
 // The `intro` class on <html> (set by an inline script before paint) holds hero content
 // back until lights out. Without JS, or with reduced motion, nothing is hidden.
-// About 1.3 s in total: lights at 170 ms intervals, a short hold, then out.
-const STEP = 170;
-const HOLD = 300;
+// About 0.9 s in total: lights at 120 ms intervals, a short hold, then out.
+const STEP = 120;
+const HOLD = 200;
 
 export function LightsOut() {
   const [lit, setLit] = useState(0);
@@ -69,12 +69,5 @@ export function LightsOut() {
       <button type="button" className="lights-skip" onClick={skip}>Click or press any key to skip</button>
     </div>
   </div>
-  <button type="button" className={`gantry gantry-${phase}`} onClick={() => run(true)}
-    aria-label="Replay the race start sequence" title="Replay start">
-    {Array.from({ length: 5 }, (_, i) => <span key={i} className="gantry-pod" aria-hidden="true">
-      <i className={i < lit ? "on" : ""}/><i className={i < lit ? "on" : ""}/>
-    </span>)}
-    <span className="gantry-label" aria-hidden="true">{phase === "running" ? (lit < 5 ? "STANDBY" : "HOLD") : "LIGHTS OUT"}</span>
-  </button>
   </>;
 }

@@ -13,12 +13,12 @@ export const experience: {
 }[] = [
   {
     company: "Delta Air Lines", role: "AI Engineering Intern", date: "Jan – Apr 2027", start: "2027-01", end: "2027-04", featured: true, tracks: ["ml", "swe"],
-    points: ["AI Engineering Intern on Delta’s Innovation team for spring 2027, with a research focus on LLM agent protocols."],
+    points: ["Innovation team. Research focus on LLM agent protocols and agentic AI prototypes."],
   },
   {
     company: "LearnerSnapshot", role: "Software Engineering Intern", date: "Jun – Sep 2025", start: "2025-06", end: "2025-09", tracks: ["swe"],
     points: [
-      "Built a parent dashboard for a game-based assessment app used by 200+ students across three schools. Families could follow skill scores while students went straight to the games.",
+      "Built a parent dashboard for a game-based assessment app used by 200+ students across three schools, giving families a live view of skill scores.",
       "Rebuilt the frontend with shared, lazy-loaded React components, cutting duplicate code by 40% and load time by 30%. Shipped six features backed by 45+ Jest tests.",
     ],
   },
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     title: "Snowflake Query Agent", field: "Natural language interfaces",
     description: "Ask a question in English and get a read-only SQL result. The service checks table permissions before execution and caches authorized results. It answered 19 of 20 hand-verified queries correctly.",
     metric: "2,257 → 19.9 ms", measure: "repeat-query latency", stack: ["Python", "FastAPI", "LangGraph", "Redis"], tracks: ["swe", "ml"], domain: "AI / ML",
-    impact: "Turns plain-English questions into governed, read-only SQL. Caching only authorized results in Redis cut repeat-query latency 99.1%.",
+    impact: "Plain-English questions in, read-only SQL out, with permissions enforced in code rather than by the model. Adversarial CI tests caught a real authorization bypass, which I fixed.",
     bullets: [
       "FastAPI service with a LangGraph workflow: retrieve schema, draft SQL with an LLM, validate it in plain Python, run it on Snowflake, summarize.",
       "SELECT-only validator with a single-statement rule and a table allowlist, so permissions are enforced in code rather than by the model.",
@@ -65,10 +65,10 @@ export const projects: Project[] = [
     links: [{ label: "Source", href: contact.github + "/snowflake-llm-analytics-d110be" }],
   },
   {
-    title: "Roots", field: "Speech translation",
+    title: "Roots Speech Translation", field: "Speech translation",
     description: "I wanted to have longer conversations with my Telugu-speaking grandparents. At HackGT, I built the streaming backend and test harness for our team’s two-way Telugu–English translator.",
     metric: "~0.5 s", measure: "post-sentence latency on an M4 Mac", stack: ["Python", "PyTorch", "WebSockets", "IndicTrans2"], tracks: ["ml", "swe"], domain: "AI / ML",
-    impact: "Live Telugu–English speech translation built at HackGT 13. I built the streaming Python backend and the test harness.",
+    impact: "Live Telugu–English translation built at HackGT 13. I built the streaming backend, then traced a 10 s latency spike to a 2 GB GPU cache and capped it to restore 0.5 s.",
     bullets: [
       "Python backend with WebSocket streaming, a 3-worker translation pool and in-order playback.",
       "IndicTrans2 on the Mac GPU (PyTorch, MPS) with ElevenLabs voice synthesis, at about 0.5 s post-sentence latency on an M4 Mac.",
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     title: "Price-Time Matching Engine", field: "Low-latency systems",
     description: "Built a C++ order book that fills stock orders by price, then arrival time. A lock-free ring buffer separates TCP ingestion from matching. I checked thread safety with 40+ concurrency tests.",
     metric: "185K+ orders/s", measure: "throughput at 8.3 µs p99", stack: ["C++", "TCP", "CMake", "ThreadSanitizer"], tracks: ["swe"], domain: "Systems",
-    impact: "A C++ order book that fills orders by price, then arrival time. A lock-free ring buffer keeps TCP ingestion off the matching thread.",
+    impact: "A C++ order book that fills by price, then arrival time. A lock-free ring buffer keeps TCP ingestion off the matching thread; 40+ concurrency tests run under ThreadSanitizer.",
     bullets: [
       "Lock-free single-producer, single-consumer ring buffer between TCP ingestion and the matching thread.",
       "Price-time priority order book in C++, built with CMake and Docker.",
@@ -126,9 +126,8 @@ export const projects: Project[] = [
   },
 ];
 export const technicalStack = [
-  ["Languages", ["Python", "Java", "C++", "TypeScript", "JavaScript", "SQL", "C", "C#", "Bash", "HTML/CSS"]],
-  ["ML & AI", ["PyTorch", "scikit-learn", "TensorFlow", "Hugging Face", "LangGraph", "pandas"]],
-  ["Web & backend", ["React", "Next.js", "Tailwind CSS", "Node.js", "FastAPI", "Spring Boot", "REST APIs"]],
-  ["Cloud & data", ["AWS", "Docker", "Kubernetes", "Kafka", "PySpark", "PostgreSQL", "Redis", "Snowflake"]],
-  ["Developer tools", ["Git", "GitHub Actions", "Linux", "CMake", "Jest", "pytest", "JUnit 5", "CI/CD"]],
+  ["Languages", ["Python", "C++", "Java", "TypeScript", "SQL", "C"]],
+  ["ML & AI", ["PyTorch", "scikit-learn", "Hugging Face", "LangGraph", "pandas"]],
+  ["Backend & data", ["FastAPI", "Spring Boot", "React", "Kafka", "PySpark", "PostgreSQL", "Redis", "Snowflake"]],
+  ["Infra & tools", ["AWS", "Docker", "Kubernetes", "Linux", "Git", "GitHub Actions", "CMake"]],
 ] as const;
