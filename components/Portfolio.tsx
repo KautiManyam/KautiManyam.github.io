@@ -8,6 +8,7 @@ import { ArchFlow, type Step } from "./Architecture";
 import { CommandPalette, type Command } from "./CommandPalette";
 import { LightsOut } from "./LightsOut";
 import { CircuitBackdrop } from "./CircuitBackdrop";
+import { CursorAura } from "./CursorAura";
 import { onScrollFrame } from "./track";
 
 const sections = [
@@ -46,12 +47,12 @@ const more = systems.filter(s => !s.featured);
 const tower: { label: string; name: string; detail: string; value: string; unit: string; tone?: string; className?: string }[] = [
   { label: "Education", name: "Georgia Tech CS", detail: "Class of ’28", value: "3.89", unit: "GPA", tone: "purple" },
   { label: "Internship", name: "Delta Air Lines", detail: "AI Engineering", value: "AI ENG", unit: "Spring ’27" },
-  { label: "Racing", name: "HyTech Racing", detail: "Driverless FSAE", value: "C++", unit: "Telemetry", className: "tt-racing" },
   { label: "Research", name: "GT ML research", detail: "Forecasting", value: "125", unit: "Models" },
+  { label: "SWE Intern", name: "LearnerSnapshot", detail: "React · Jest", value: "200+", unit: "Students" },
 ];
 
 // Experience order: most notable first.
-const roleOrder = [0, 2, 3, 4, 1];
+const roleOrder = [0, 3, 2, 4, 1];
 
 type Modal = { kind: "project"; index: number } | { kind: "command" };
 
@@ -174,6 +175,7 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <CircuitBackdrop/>
+    <CursorAura/>
     <LightsOut/>
     <header className="topbar"><div className="nav-shell">
       <a className="brand" href="#top"><span className="brand-mark">K</span><span className="brand-name">Kautilya Manyam</span></a>
@@ -212,8 +214,8 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
               <div className="timeline-card">
                 <div className="timeline-meta"><span className="timeline-date">{job.date}</span>{!job.end && <em className="pill pill-current">Current</em>}</div>
                 <div className="timeline-body">
-                  <h3>{job.company}</h3>
-                  <p className="timeline-role">{job.role}</p>
+                  <h3>{job.role}</h3>
+                  <p className="timeline-role">{job.company}</p>
                   <ul>{job.points.map(point => <li key={point}>{point}</li>)}</ul>
                   {job.href && <a href={job.href} className="repo-link timeline-link" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13}/></a>}
                 </div>

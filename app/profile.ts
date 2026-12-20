@@ -51,7 +51,7 @@ type Project = {
 };
 export const projects: Project[] = [
   {
-    title: "Snowflake Query Agent", field: "Natural language interfaces",
+    title: "Snowflake Text-to-SQL Agent", field: "Natural language interfaces",
     description: "Ask a question in English and get a read-only SQL result. The service checks table permissions before execution and caches authorized results. It answered 19 of 20 hand-verified queries correctly.",
     metric: "2,257 → 19.9 ms", measure: "repeat-query latency", stack: ["Python", "FastAPI", "LangGraph", "Redis"], tracks: ["swe", "ml"], domain: "AI / ML",
     impact: "Plain-English questions in, read-only SQL out, with permissions enforced in code rather than by the model. Adversarial CI tests caught a real authorization bypass, which I fixed.",
@@ -65,7 +65,7 @@ export const projects: Project[] = [
     links: [{ label: "Source", href: contact.github + "/snowflake-llm-analytics-d110be" }],
   },
   {
-    title: "Roots Speech Translation", field: "Speech translation",
+    title: "Roots: Real-Time Speech Translator", field: "Speech translation",
     description: "I wanted to have longer conversations with my Telugu-speaking grandparents. At HackGT, I built the streaming backend and test harness for our team’s two-way Telugu–English translator.",
     metric: "~0.5 s", measure: "post-sentence latency on an M4 Mac", stack: ["Python", "PyTorch", "WebSockets", "IndicTrans2"], tracks: ["ml", "swe"], domain: "AI / ML",
     impact: "Live Telugu–English translation built at HackGT 13. I built the streaming backend, then traced a 10 s latency spike to a 2 GB GPU cache and capped it to restore 0.5 s.",
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     links: [{ label: "Source", href: contact.github + "/hackgt-13" }, { label: "Demo on Devpost", href: "https://devpost.com/software/weave-09gud3" }],
   },
   {
-    title: "NFL DraftKings Data Pipeline", field: "Distributed data processing",
+    title: "Distributed NFL Fantasy Pipeline", field: "Distributed data processing",
     description: "Our VIP team processed 17.9 million entries across 16 NFL weeks. Distributed feature extraction made it possible to refresh an entire slate of player scores in an hour.",
     metric: "5 h → 1 h", measure: "weekly processing time", stack: ["Kafka", "PySpark", "Python", "pandas"], tracks: ["swe", "ml"], domain: "Data Engineering",
     impact: "Kafka ingestion and PySpark feature pipelines for 17.9M DraftKings entries. Distributed extraction cut weekly processing 80%.",
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Price-Time Matching Engine", field: "Low-latency systems",
+    title: "Lock-Free C++ Matching Engine", field: "Low-latency systems",
     description: "Built a C++ order book that fills stock orders by price, then arrival time. A lock-free ring buffer separates TCP ingestion from matching. I checked thread safety with 40+ concurrency tests.",
     metric: "185K+ orders/s", measure: "throughput at 8.3 µs p99", stack: ["C++", "TCP", "CMake", "ThreadSanitizer"], tracks: ["swe"], domain: "Systems",
     impact: "A C++ order book that fills by price, then arrival time. A lock-free ring buffer keeps TCP ingestion off the matching thread; 40+ concurrency tests run under ThreadSanitizer.",
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "StayLens", field: "Hybrid search",
+    title: "StayLens: Hybrid RAG Search", field: "Hybrid search",
     description: "Travelers can ask questions about 12,000 Airbnb reviews across 300 listings and read the reviews behind each answer. I combined keyword and vector rankings and evaluated relevance on 120 queries.",
     metric: "0.52 → 0.68", measure: "search relevance · nDCG@10", stack: ["Java", "Spring Boot", "React", "pgvector"], tracks: ["swe"], domain: "Full-Stack",
     impact: "Search 12,000 Airbnb reviews and read the reviews behind each AI answer. Fusing keyword and vector rankings raised relevance on 120 queries.",
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Dengue Nowcasting", field: "Public health forecasting",
+    title: "Dengue Outbreak Nowcaster", field: "Public health forecasting",
     description: "Official dengue counts in India arrive about two months late. I built the Python data pipelines and Streamlit app for a team model that combines case reports with search and multilingual Wikipedia activity.",
     metric: "Up to 92%", measure: "lower RMSE vs. a seasonal baseline", stack: ["Python", "Streamlit", "pandas"], tracks: ["ml"], domain: "AI / ML",
     impact: "Official dengue counts in India arrive about two months late. I built the pipelines and app for a team model that estimates the present.",
