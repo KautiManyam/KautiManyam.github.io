@@ -1,18 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode, type PointerEvent } from "react";
-import { ArrowUpRight, X, Search, Copy, Check, ChevronDown, ArrowDown } from "lucide-react";
-import { contact, experience, projects, technicalStack } from "../app/profile";
+import { ArrowUpRight, X, Search, Copy, Check, ChevronDown, ArrowDown, Mail } from "lucide-react";
+import { contact, experience, projects, technicalStack, type Discipline } from "../app/profile";
 import { TypingIntro } from "./TypingIntro";
 import { SnowflakeDiagram, OrderDiagram, RootsDiagram, NFLDiagram, SimplePipeline } from "./Architecture";
 import { CommandPalette, type Command } from "./CommandPalette";
-import { CircuitProgress, ProjectTelemetry } from "./Telemetry";
+import { ProjectTelemetry } from "./Telemetry";
+import { LapHud } from "./LapHud";
+import { LightsOut } from "./LightsOut";
+import { StintChart } from "./StintChart";
+import { TeamRadio } from "./TeamRadio";
+import { TrackTelemetry } from "./TrackTelemetry";
 
 const slides = [
   { id: "top", title: "Overview" },
   { id: "projects", title: "Projects" },
   { id: "experience", title: "Experience" },
-  { id: "skills", title: "Stack & Contact" },
+  { id: "skills", title: "Stack" },
+  { id: "contact", title: "Contact" },
 ] as const;
 
 const systems = [
@@ -75,15 +81,34 @@ function spotlight(event: PointerEvent<HTMLElement>) {
   event.currentTarget.style.setProperty("--spot-y", `${event.clientY-bounds.top}px`);
 }
 
-function SectorHeading({ number, title }: {number:string;title:string}) {
-  return <div className="sector-heading reveal"><span className="sector-index">SECTOR {number}</span><h2>{title}</h2><span className="sector-rule" aria-hidden="true"/></div>;
+function SectorHeading({ number, tag, title, children }: {number:string;tag:string;title:string;children?:ReactNode}) {
+  return <div className="sector-heading reveal">
+    <div className="sector-title"><span className="sector-index"><b>S{number}</b> // {tag}</span><h2><span className="mask"><span>{title}</span></span></h2></div>
+    <span className="sector-rule" aria-hidden="true"/>{children}
+  </div>;
 }
+
+const views: { id: Discipline | null; label: string; short: string }[] = [
+  { id: null, label: "All work", short: "All" },
+  { id: "swe", label: "Software Engineering", short: "SWE" },
+  { id: "ml", label: "Machine Learning", short: "ML" },
+];
+function EngineerView({ focus, onChange, compact = false }: { focus: Discipline | null; onChange: (d: Discipline | null) => void; compact?: boolean }) {
+  return <div className={`engineer-view ${compact ? "compact" : ""}`} role="group" aria-label="Highlight work by discipline">
+    {!compact && <span className="ev-label">Engineer view</span>}
+    <div className="ev-options">{views.map(v => <button type="button" key={v.short} aria-pressed={focus === v.id} onClick={() => onChange(v.id)}>
+      {compact ? v.short : v.label}
+    </button>)}</div>
+  </div>;
+}
+const disciplineName: Record<Discipline, string> = { swe: "SWE", ml: "ML" };
 
 export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNode; socials: ReactNode; compactSocials: ReactNode }) {
   const [modal,setModal] = useState<Modal|null>(null);
   const [tech,setTech] = useState<string|null>(null);
   const [hoverTech,setHoverTech] = useState<string|null>(null);
   const [toast,setToast] = useState("");
+  const [focus,setFocus] = useState<Discipline|null>(null);
   const dialog=useRef<HTMLDialogElement>(null);
   const toastTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
 
@@ -118,9 +143,12 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
 
   useEffect(()=>{
     if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const vh=innerHeight;
+    document.querySelectorAll(".reveal").forEach(element=>{if(element.getBoundingClientRect().top<vh)(element as HTMLElement).dataset.revealed="true";});
+    document.documentElement.classList.add("js-reveal");
     const observer=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("revealed");observer.unobserve(entry.target);}});
-    },{threshold:.1});
+      entries.forEach(entry=>{if(entry.isIntersecting){(entry.target as HTMLElement).dataset.revealed="true";observer.unobserve(entry.target);}});
+    },{threshold:.08,rootMargin:"0px 0px -6% 0px"});
     document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));
     return()=>observer.disconnect();
   },[]);
@@ -133,6 +161,8 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
     {id:"email",title:"Copy email",category:"Action",keywords:contact.email,run:()=>{closeModal();void copyEmail();}},
     {id:"github",title:"GitHub",category:"Link",run:()=>{location.href=contact.github;}},
     {id:"linkedin",title:"LinkedIn",category:"Link",run:()=>{location.href=contact.linkedin;}},
+    {id:"view-swe",title:"Show software engineering work",category:"Engineer view",keywords:"swe backend systems c++",run:()=>{setFocus("swe");jump("projects");}},
+    {id:"view-ml",title:"Show machine learning work",category:"Engineer view",keywords:"ml ai models research",run:()=>{setFocus("ml");jump("projects");}},
     ...systems.map(system=>({id:`project-${system.key}`,title:projects[system.index].title,category:"Project",keywords:system.technologies.join(" "),run:()=>inspect({kind:"project",index:system.index})})),
     ...roles.map(role=>({id:`role-${role.index}`,title:role.name,category:"Experience",keywords:experience[role.index].role,run:()=>inspect({kind:"experience",index:role.index})})),
     ...Array.from(new Set(stackGroups.flatMap(([,items])=>[...items]))).map((item,i)=>({id:`skill-${i}`,title:item,category:"Skill",run:()=>{setTech(item);jump("skills");}})),
@@ -145,61 +175,87 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="topbar"><div className="nav-shell">
-      <a className="brand" href="#top"><span className="brand-mark">K</span> Kautilya Manyam</a>
-      <nav className="section-nav" aria-label="Sections">{slides.map(slide=><a href={`#${slide.id}`} key={slide.id}>{slide.id==="skills"?"Stack":slide.title}</a>)}</nav>
+      <a className="brand" href="#top"><span className="brand-mark">K</span><span className="brand-name">Kautilya Manyam</span></a>
+      <nav className="section-nav" aria-label="Sections">{slides.map(slide=><a href={`#${slide.id}`} key={slide.id}>{slide.title}</a>)}</nav>
       <nav className="nav-actions" aria-label="Contact and résumé">{compactSocials}{resume}{paletteButton}</nav>
     </div></header>
-    <CircuitProgress/>
-    <main className="shell" id="main">
+    <LapHud/>
+    <main id="main">
       <section className="hero" id="top">
-        <div className="hero-content">
-          <p className="sector-index"><i/> SECTOR 01 // OVERVIEW</p>
-          <h1>Kautilya<br className="mobile-break"/> Manyam<span>.</span></h1>
-          <TypingIntro/>
-          <div className="quick-actions">{resume}{socials}{copyButton}{paletteButton}</div>
+        <div className="shell hero-grid">
+          <div className="hero-content">
+            <div className="hero-kicker"><LightsOut/><span className="sector-index"><b>S01</b> // OVERVIEW</span></div>
+            <h1 className="launch"><span className="mask"><span>Kautilya</span></span> <span className="mask"><span>Manyam</span></span></h1>
+            <p className="discipline launch">Software Engineering <span>&amp;</span> Machine Learning</p>
+            <p className="hero-role launch"><span>CS at Georgia Tech</span><i aria-hidden="true"/><span>Incoming AI Engineering Intern at Delta Air Lines</span></p>
+            <div className="launch"><TypingIntro/></div>
+            <div className="quick-actions launch">{resume}{socials}{copyButton}{paletteButton}</div>
+          </div>
+          <div className="hero-telemetry launch"><TrackTelemetry/></div>
         </div>
-        <div className="status-strip">
-          <div><span>LOCATION</span><strong>Atlanta, GA</strong></div>
-          <div><span>EDUCATION</span><strong>Georgia Tech CS ’28 · 3.89 / 4.00 GPA</strong></div>
-          <div><span><i className="amber-dot"/> SPRING 2027</span><strong>AI Engineering Intern · Delta Air Lines</strong></div>
+        <div className="shell">
+          <div className="status-strip launch">
+            <div><span>LOC</span><strong>Atlanta, GA</strong></div>
+            <div><span>GPA</span><strong>3.89 / 4.00 <em>· Georgia Tech CS ’28</em></strong></div>
+            <div><span><i className="dot amber"/>NEXT</span><strong>Delta Air Lines <em>· Jan–Apr 2027</em></strong></div>
+            <div><span><i className="dot green"/>SEEKING</span><strong>Summer 2027 <em>· SWE &amp; ML internships</em></strong></div>
+          </div>
+          <div className="hero-foot launch">
+            <EngineerView focus={focus} onChange={setFocus}/>
+            <a className="hero-scroll" href="#projects">Start lap <ArrowDown size={15}/></a>
+          </div>
         </div>
-        <a className="hero-scroll" href="#projects">Projects <ArrowDown size={16}/></a>
       </section>
 
+      <div className="shell">
       <section id="projects" className="page-section">
-        <SectorHeading number="02" title="Projects"/>
+        <SectorHeading number="02" tag="PROJECTS" title="Selected work"><EngineerView compact focus={focus} onChange={setFocus}/></SectorHeading>
         <div className="project-grid">{systems.map((system,i)=>{
           const project=projects[system.index];
-          return <article className={`project-card reveal ${i<2?"flagship":""} ${linked.includes(system)?"system-highlight":""}`} key={system.key} id={`system-${system.key}`} onPointerMove={spotlight} onClick={event=>{if(event.target instanceof Element && !event.target.closest("button,a,input,select"))inspect({kind:"project",index:system.index})}}>
-            <div className="project-top"><span className="system-category">{project.field}</span><span className="project-corner" aria-hidden="true">+</span></div>
+          const dim=focus!==null&&!project.tracks.includes(focus);
+          return <article className={`project-card reveal ${i<2?"flagship":""} ${linked.includes(system)?"system-highlight":""} ${dim?"is-dim":""} ${focus&&!dim?"is-focus":""}`} key={system.key} id={`system-${system.key}`} onPointerMove={spotlight} onClick={event=>{if(event.target instanceof Element && !event.target.closest("button,a,input,select"))inspect({kind:"project",index:system.index})}}>
+            <span className="corner tl" aria-hidden="true"/><span className="corner br" aria-hidden="true"/>
+            <div className="project-top"><span className="position">P{i+1}</span><span className="system-category">{project.field}</span><span className="disciplines">{project.tracks.map(t=><span key={t} className={`disc disc-${t}`}>{disciplineName[t]}</span>)}</span></div>
             <h3>{project.title==="Roots"?"Roots Speech Translation":project.title}</h3>
             <div className="project-metric"><strong>{project.metric}</strong><span>{project.measure}</span></div>
             <p className="card-summary">{system.summary}</p>
             <ProjectTelemetry index={system.index}/>
-            <div className="project-bottom"><Tags items={project.stack}/><button className="inspect-link" aria-label={`Inspect ${project.title}`} onClick={()=>inspect({kind:"project",index:system.index})}>Details <ArrowUpRight size={13}/></button></div>
+            <div className="project-bottom"><Tags items={project.stack}/><button className="inspect-link" aria-label={`Inspect ${project.title}`} onClick={()=>inspect({kind:"project",index:system.index})}>Inspect <ArrowUpRight size={13}/></button></div>
           </article>;
         })}</div>
       </section>
 
       <section id="experience" className="page-section">
-        <SectorHeading number="03" title="Experience"/>
+        <SectorHeading number="03" tag="EXPERIENCE" title="Experience"/>
+        <div className="reveal"><StintChart order={roles.map(r=>r.index)} focus={focus} onInspect={index=>inspect({kind:"experience",index})}/></div>
         <div className="experience-list">{roles.map(role=>{
           const job=experience[role.index];
-          return <details className="experience-item reveal" key={role.index}>
-            <summary><span className="experience-date">{job.date}</span><span className="experience-place"><strong>{job.company}</strong><span>{job.role}</span></span><span className="experience-metric"><strong>{role.metric}</strong><span>{role.measure}</span></span><ChevronDown size={17}/></summary>
+          const dim=focus!==null&&!job.tracks.includes(focus);
+          return <details className={`experience-item reveal ${dim?"is-dim":""}`} key={role.index}>
+            <summary><span className="experience-date">{job.date}{job.planned&&<em className="pill-incoming">Incoming</em>}{!job.end&&<em className="pill-live">Live</em>}</span><span className="experience-place"><strong>{job.company}</strong><span>{job.role}</span></span><span className="experience-metric"><strong>{role.metric}</strong><span>{role.measure}</span></span><ChevronDown size={17}/></summary>
             <div className="experience-details"><ul>{job.points.map(point=><li key={point}>{point}</li>)}</ul><div className="experience-actions">{job.href&&<a href={job.href} className="project-link">Source <ArrowUpRight size={14}/></a>}<button className="inspect-link" onClick={()=>inspect({kind:"experience",index:role.index})}>Inspect architecture <ArrowUpRight size={14}/></button></div></div>
           </details>;
         })}</div>
       </section>
 
+      <div className="reveal"><TeamRadio/></div>
+
       <section id="skills" className="page-section stack-section">
-        <h2>Technical stack</h2>
-        <div className="stack-contact"><div className="stack-grid">{stackGroups.map(([group,items])=><article className="stack-card" key={group}><h3>{group}</h3><div className="tags">{items.map(item=><button className="tag tech-button" key={item} aria-pressed={tech===item} onMouseEnter={()=>setHoverTech(item)} onMouseLeave={()=>setHoverTech(null)} onFocus={()=>setHoverTech(item)} onBlur={()=>setHoverTech(null)} onClick={()=>setTech(current=>current===item?null:item)}>{item}</button>)}</div></article>)}</div><div className="stack-side">
-          <article className="contact-card"><p className="section-index">Contact</p><a href={`mailto:${contact.email}`}>{contact.email}</a><div className="contact-actions">{socials}{copyButton}{resume}</div></article>
-          <article className="connections"><p>{selected?`Projects using ${selected}`:"Project connections"}</p>{selected ? (linked.length?linked.map(system=><button key={system.key} className="linked-system" onClick={()=>inspect({kind:"project",index:system.index})}>{projects[system.index].title}<ArrowUpRight size={14}/></button>):<span>No featured project listed for this skill.</span>):<span>Select a technology to view associated projects.</span>}</article>
-        </div></div>
+        <SectorHeading number="04" tag="CAR SETUP" title="Technical stack"/>
+        <p className="stack-hint">Hover or select a technology to light up the projects that use it.</p>
+        <div className="stack-contact"><div className="stack-grid">{stackGroups.map(([group,items])=><article className="stack-card" key={group}><h3>{group}</h3><div className="tags">{items.map(item=><button className="tag tech-button" key={item} aria-pressed={tech===item} onMouseEnter={()=>setHoverTech(item)} onMouseLeave={()=>setHoverTech(null)} onFocus={()=>setHoverTech(item)} onBlur={()=>setHoverTech(null)} onClick={()=>setTech(current=>current===item?null:item)}>{item}</button>)}</div></article>)}</div>
+          <article className="connections" aria-live="polite"><p className="connections-title">{selected?<>Projects using <b>{selected}</b></>:"Project connections"}</p>{selected ? (linked.length?linked.map(system=><button key={system.key} className="linked-system" onClick={()=>inspect({kind:"project",index:system.index})}><span>{projects[system.index].title}</span><ArrowUpRight size={14}/></button>):<span className="connections-empty">No featured project lists {selected} yet.</span>):<span className="connections-empty">Select a technology to see where it ships.</span>}</article>
+        </div>
       </section>
-      <footer className="site-footer"><a href={`mailto:${contact.email}`}>{contact.email}</a><a href="#top">Back to top ↑</a></footer>
+
+      <section id="contact" className="contact reveal">
+        <span className="sector-index"><b>PIT</b> // CONTACT</span>
+        <h2>Box, box.</h2>
+        <p>I’m looking for Summer 2027 internships in software engineering and machine learning. If you’re hiring, I’d like to hear about the team.</p>
+        <div className="contact-actions"><a className="resume primary-mail" href={`mailto:${contact.email}`}><Mail size={15}/> {contact.email}</a>{copyButton}{resume}{socials}</div>
+      </section>
+      <footer className="site-footer"><span>© 2026 Kautilya Manyam · Designed and built in Atlanta with Next.js and TypeScript.</span><a href="#top">Back to grid ↑</a></footer>
+      </div>
     </main>
 
     <dialog ref={dialog} className={modal?.kind==="command"?"dialog command-dialog":"dialog inspect-dialog"} aria-label={modal?.kind==="command"?"Command palette":undefined} aria-labelledby={modal?.kind==="command"?undefined:"dialog-title"} onCancel={event=>{event.preventDefault();closeModal()}} onClick={event=>{if(event.target===event.currentTarget)closeModal()}} onClose={()=>{if(!dialog.current?.open){setModal(null);document.documentElement.classList.remove("modal-open")}}}>

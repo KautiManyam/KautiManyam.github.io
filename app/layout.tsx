@@ -1,14 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
 import "@fontsource/space-grotesk/latin-500.css";
 import "@fontsource/space-grotesk/latin-700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kautilya Manyam | Software & Machine Learning Engineer",
-  description: "Georgia Tech computer science student building software for classrooms, race cars, and forecasting research. Experience, selected projects, and SWE résumé.",
+  title: "Kautilya Manyam | Software Engineering & Machine Learning",
+  description: "Georgia Tech CS student and incoming AI Engineering Intern at Delta Air Lines. Low-latency C++, distributed data pipelines, LLM agents and driverless race car telemetry.",
   icons: { icon: "/favicon.svg" },
 };
+export const viewport: Viewport = { themeColor: "#07080A" };
+
+// Runs before paint: hold the hero for the start-light sequence once per session.
+const intro = `try{if(!sessionStorage.getItem("km-lights")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},3200)}}catch(e){}`;
+
 export default function Layout({ children }: Readonly<{children: React.ReactNode}>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{ __html: intro }}/></head>
+    <body>{children}</body>
+  </html>;
 }

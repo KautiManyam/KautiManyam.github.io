@@ -31,13 +31,15 @@ The repository also publishes the generated static export from `main /docs`. To 
 
 ## Editing
 
-- `app/profile.ts`: project descriptions, metrics, contact information, experience and skills.
-- `app/page.tsx` and `components/Portfolio.tsx`: page layout, experience and technology connections.
-- `components/Architecture.tsx`: interactive architecture and benchmark comparisons.
-- `components/TypingIntro.tsx`: introductory typing animation.
-- `components/CommandPalette.tsx`: searchable keyboard-driven navigation.
-- `components/Telemetry.tsx`: scroll progress and interactive project telemetry.
-- `app/globals.css`: visual theme, layout and responsive styling.
-- `public/resume.pdf`: public, downloadable SWE résumé. Replace when updated.
+- `app/profile.ts`: projects, experience (with SWE/ML tags and dates for the stint chart), skills, contact, Team Radio quotes.
+- `components/Portfolio.tsx`: page layout, Engineer view filter, project grid, experience, stack, contact.
+- `components/TrackTelemetry.tsx`: hero simulated-lap telemetry panel.
+- `components/LightsOut.tsx`: F1 start-light intro (once per session; replay from the hero gantry).
+- `components/LapHud.tsx`: scroll-driven lap progress HUD. `components/track.ts`: shared circuit geometry.
+- `components/StintChart.tsx`, `components/TeamRadio.tsx`: experience timeline and principles carousel.
+- `components/Architecture.tsx`, `components/Telemetry.tsx`: inspector diagrams and in-card benchmark visuals.
+- `components/CommandPalette.tsx`: ⌘K navigation.
+- `app/globals.css`: theme, layout and responsive styling.
+- `public/resume.pdf`: downloadable résumé.
 
 Run `npm run build` and `npm run typecheck` before deploying.
