@@ -35,7 +35,7 @@ The repository also publishes the generated static export from `main /docs`. To 
 - `components/Portfolio.tsx`: page layout and section order; which projects are featured and each one's architecture steps.
 - `components/LightsOut.tsx`: F1 start-light intro (under 1 s, once per session, click or any key skips; "00 Start" replays it).
 - `components/TypingLine.tsx`: the "Building …" typewriter line. `components/CursorAura.tsx`: soft glow that trails the mouse.
-- `components/CircuitBackdrop.tsx`: faint circuit background with the scroll-drawn racing line. `components/track.ts`: geometry and scroll progress.
+- `components/CircuitBackdrop.tsx`: circuit map behind the page (F1 car driving the lap on scroll, grid, pit lane, DRS zone, sectors) and the speed-trace panel. `components/track.ts`: geometry and scroll progress.
 - `components/Architecture.tsx`: static architecture flow in project detail views. `components/CommandPalette.tsx`: ⌘K navigation.
 - `app/globals.css`: theme (colour variables at the top of `:root`: graphite, signal red, purple for headline metrics, green for current roles), broadcast-style section headings, timing tower, layout and responsive styling.
 - `public/resume.pdf`: downloadable résumé.

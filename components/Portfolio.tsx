@@ -43,12 +43,12 @@ const systems: { index: number; key: string; featured: boolean; steps: Step[]; n
 const featured = systems.filter(s => s.featured);
 const more = systems.filter(s => !s.featured);
 
-// Hero timing tower.
-const tower: { label: string; name: string; detail: string; value: string; unit: string; tone?: string; className?: string }[] = [
-  { label: "Education", name: "Georgia Tech CS", detail: "Class of ’28", value: "3.89", unit: "GPA", tone: "purple" },
-  { label: "Internship", name: "Delta Air Lines", detail: "AI Engineering", value: "AI ENG", unit: "Spring ’27" },
-  { label: "Research", name: "GT ML research", detail: "Forecasting", value: "125", unit: "Models" },
-  { label: "SWE Intern", name: "LearnerSnapshot", detail: "React · Jest", value: "200+", unit: "Students" },
+// Hero timing tower: what, where, and when.
+const tower: { label: string; org: string; value: string; unit?: string; tone?: string }[] = [
+  { label: "B.S. Computer Science", org: "Georgia Tech · Class of ’28", value: "3.89", unit: "GPA", tone: "purple" },
+  { label: "AI Engineering Intern", org: "Delta Air Lines", value: "Jan–Apr ’27" },
+  { label: "ML Researcher", org: "Georgia Tech", value: "Jan ’26–Now" },
+  { label: "SWE Intern", org: "LearnerSnapshot", value: "Jun–Sep ’25" },
 ];
 
 // Experience order: most notable first.
@@ -195,11 +195,11 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
           <div className="quick-actions launch">{resume}{socials}{copyButton}</div>
         </div>
         <div className="timing-strip launch">
-          <p className="tt-head" aria-hidden="true"><span>Timing</span><span>Atlanta, GA</span></p>
-          <dl>{tower.map((row, i) => <div key={row.label} className={row.className}>
+          <p className="tt-head" aria-hidden="true"><span>Driver profile</span><span>Atlanta, GA</span></p>
+          <dl>{tower.map((row, i) => <div key={row.label}>
             <span className="tt-pos" aria-hidden="true">{i + 1}</span>
-            <dt>{row.label}</dt><dd><b>{row.name}</b> · {row.detail}</dd>
-            <span className={`tt-gap ${row.tone ?? ""}`}><b>{row.value}</b><small>{row.unit}</small></span>
+            <dt>{row.label}</dt><dd>{row.org}</dd>
+            <span className={`tt-gap ${row.tone ?? ""}`}><b>{row.value}</b>{row.unit && <small>{row.unit}</small>}</span>
           </div>)}</dl>
         </div>
       </section>
