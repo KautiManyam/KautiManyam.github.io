@@ -8,6 +8,7 @@ import { SnowflakeDiagram, OrderDiagram, RootsDiagram, NFLDiagram, SimplePipelin
 import { CommandPalette, type Command } from "./CommandPalette";
 import { LightsOut } from "./LightsOut";
 import { CircuitBackdrop } from "./CircuitBackdrop";
+import { CircuitMinimap } from "./CircuitMinimap";
 
 const slides = [
   { id: "projects", title: "Projects" },
@@ -26,7 +27,7 @@ const systems = [
 ];
 
 const roles = [
-  { index: 0, name: "Delta Air Lines", metric: "Spring 2027", measure: "Innovation team", pipeline: ["Personal AI agent protocols", "Prototype research"], planned: true },
+  { index: 0, name: "Delta Air Lines", metric: "Spring 2027", measure: "Innovation team", pipeline: ["Personal AI agent protocols", "Agentic AI prototype platform"] },
   { index: 2, name: "HyTech Racing", metric: "C++ telemetry", measure: "Driverless Formula SAE", pipeline: ["Coolant flow sensor", "Capture thread", "Synchronized queue", "MCAP / Foxglove"] },
   { index: 3, name: "GT ML Research", metric: "325K+ forecasts", measure: "125 models benchmarked", pipeline: ["Python forecasting", "Rolling-origin evaluation", "Compare forecast horizons"] },
   { index: 4, name: "Sports Analytics VIP", metric: "6-person team", measure: "30% better volatility detection", pipeline: ["Kafka ingestion", "PySpark ETL", "Player scoring", "Risk analysis"] },
@@ -65,8 +66,14 @@ function ExperienceContent({ index }: { index: number }) {
   return <>
     <div className="inspect-header"><p className="section-index">{job.date}</p><h2 id="dialog-title">{job.company}</h2><p className="inspect-role">{job.role}</p><div className="inspect-metric"><strong>{role.metric}</strong><span>{role.measure}</span></div>
       <ul className="inspect-points">{job.points.map(point=><li key={point}>{point}</li>)}</ul>{job.href && <a href={job.href} className="project-link">Source <ArrowUpRight size={14}/></a>}</div>
-    <SimplePipeline label={role.planned ? "Planned research focus" : "Architecture"} steps={role.pipeline}/>
+    <SimplePipeline label={index === 0 ? "Research focus" : "Architecture"} steps={role.pipeline}/>
   </>;
+}
+
+function linkLabel(link: { label: string; href: string }) {
+  if (link.href.includes("github.com")) return "GitHub";
+  if (link.href.includes("devpost.com")) return "Demo";
+  return link.label;
 }
 
 function spotlight(event: PointerEvent<HTMLElement>) {
@@ -167,6 +174,7 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <CircuitBackdrop/>
+    <CircuitMinimap/>
     <header className="topbar"><div className="nav-shell">
       <a className="brand" href="#top"><span className="brand-mark">K</span><span className="brand-name">Kautilya Manyam</span></a>
       <nav className="section-nav" aria-label="Sections">{slides.map((slide,i)=><a href={`#${slide.id}`} key={slide.id}><span>0{i+1}</span>{slide.title}</a>)}</nav>
@@ -177,14 +185,14 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
         <div className="hero-content">
           <div className="hero-kicker"><LightsOut/></div>
           <h1 className="launch"><span className="mask"><span>Kautilya</span></span> <span className="mask"><span>Manyam</span></span></h1>
-          <p className="hero-role launch">CS at Georgia Tech <span aria-hidden="true">·</span> Incoming AI Engineering Intern at Delta Air Lines</p>
+          <p className="hero-role launch">CS at Georgia Tech <span aria-hidden="true">·</span> AI Engineering Intern at Delta Air Lines, Spring 2027</p>
           <div className="launch"><TypingIntro/></div>
           <div className="quick-actions launch">{resume}{socials}{copyButton}{paletteButton}</div>
         </div>
         <dl className="timing-strip launch">
           <div><dt>Location</dt><dd>Atlanta, GA</dd></div>
           <div><dt>Academics</dt><dd><b>3.89 / 4.00 GPA</b> · Georgia Tech CS ’28</dd></div>
-          <div><dt>Up next</dt><dd>Incoming @ <b>Delta Air Lines</b> · Spring ’27</dd></div>
+          <div><dt>Internship</dt><dd><b>Delta Air Lines</b> · AI Engineering, Spring ’27</dd></div>
           <div><dt><i className="live-dot"/>Open to</dt><dd>Seeking <b>Summer 2027</b> SWE &amp; ML</dd></div>
         </dl>
       </section>
@@ -195,12 +203,13 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
         <div className="project-grid">{systems.map(system=>{
           const project=projects[system.index];
           const dim=focus!==null&&!project.tracks.includes(focus);
-          return <article className={`project-card reveal ${linked.includes(system)?"system-highlight":""} ${dim?"is-dim":""}`} key={system.key} id={`system-${system.key}`} onPointerMove={spotlight} onClick={event=>{if(event.target instanceof Element && !event.target.closest("button,a,input,select"))inspect({kind:"project",index:system.index})}}>
-            <span className="domain-tag">{project.domain}</span>
+          return <article className={`project-card spot reveal ${linked.includes(system)?"system-highlight":""} ${dim?"is-dim":""}`} key={system.key} id={`system-${system.key}`} onPointerMove={spotlight} onClick={event=>{if(event.target instanceof Element && !event.target.closest("button,a,input,select"))inspect({kind:"project",index:system.index})}}>
+            <div className="card-top"><span className="domain-tag">{project.domain}</span>{selected&&linked.includes(system)&&<span className="tech-badge"><i/>{selected}</span>}</div>
             <h3>{project.title==="Roots"?"Roots Speech Translation":project.title}</h3>
             <div className="project-metric"><strong>{project.metric}</strong><span>{project.measure}</span></div>
             <p className="card-summary">{project.impact}</p>
-            <div className="project-bottom"><Tags items={project.stack}/><button className="inspect-link" aria-label={`Inspect ${project.title} architecture`} onClick={()=>inspect({kind:"project",index:system.index})}>Inspect architecture <ArrowRight size={13}/></button></div>
+            <Tags items={project.stack}/>
+            <div className="project-bottom"><button className="inspect-link" aria-label={`Inspect ${project.title} architecture`} onClick={()=>inspect({kind:"project",index:system.index})}>Inspect architecture <ArrowRight size={13}/></button>{project.links?.map(link=><a key={link.href} className="repo-link" href={link.href} target="_blank" rel="noreferrer">{linkLabel(link)} <ArrowUpRight size={13}/></a>)}</div>
           </article>;
         })}</div>
       </section>
@@ -209,15 +218,17 @@ export function Portfolio({ resume, socials, compactSocials }: { resume: ReactNo
         <SectionHeading number="02" title="Experience"/>
         <ol className="timeline">{roles.map(role=>{
           const job=experience[role.index];
-          const state=job.planned?"incoming":job.end?"past":"current";
+          const state=job.featured||!job.end?"current":"past";
           return <li className={`timeline-item reveal is-${state}`} key={role.index}>
             <span className="timeline-dot" aria-hidden="true"/>
-            <div className="timeline-meta"><span className="timeline-date">{job.date}</span>{state==="current"&&<em className="pill pill-current">Current</em>}{state==="incoming"&&<em className="pill pill-incoming">Incoming</em>}</div>
+            <div className="timeline-card spot" onPointerMove={spotlight}>
+            <div className="timeline-meta"><span className="timeline-date">{job.date}</span>{!job.end&&<em className="pill pill-current">Current</em>}</div>
             <div className="timeline-body">
               <h3>{job.company}</h3>
               <p className="timeline-role">{job.role}</p>
               <ul>{job.points.map(point=><li key={point}>{point}</li>)}</ul>
               <div className="timeline-actions">{job.href&&<a href={job.href} className="project-link">Source <ArrowUpRight size={14}/></a>}<button className="inspect-link" onClick={()=>inspect({kind:"experience",index:role.index})}>Inspect architecture <ArrowRight size={13}/></button></div>
+            </div>
             </div>
           </li>;
         })}</ol>

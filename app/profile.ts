@@ -8,11 +8,11 @@ export const contact = {
 export type Discipline = "swe" | "ml";
 
 export const experience: {
-  company: string; role: string; date: string; start: string; end: string | null; planned?: boolean;
+  company: string; role: string; date: string; start: string; end: string | null; featured?: boolean;
   tracks: Discipline[]; href?: string; points: string[];
 }[] = [
   {
-    company: "Delta Air Lines", role: "Incoming AI Engineering Intern", date: "Jan – Apr 2027", start: "2027-01", end: "2027-04", planned: true, tracks: ["ml", "swe"],
+    company: "Delta Air Lines", role: "AI Engineering Intern", date: "Jan – Apr 2027", start: "2027-01", end: "2027-04", featured: true, tracks: ["ml", "swe"],
     points: ["AI Engineering Intern on Delta’s Innovation team for spring 2027, with a research focus on LLM agent protocols."],
   },
   {

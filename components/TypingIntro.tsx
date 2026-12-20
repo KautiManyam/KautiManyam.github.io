@@ -50,7 +50,6 @@ export function TypingIntro({ active = true }: { active?: boolean }) {
 
   return <p className="type-line">
     <span className="type-prefix">Building</span>{" "}
-    <span className="sr-only">low-latency C++ systems, distributed data pipelines, real-time AI agent workflows and driverless race car telemetry.</span>
-    <span aria-hidden="true" className="type-text">{text}<span className="typing-cursor"/></span>
+    <span className="type-text">{text}<span className="typing-cursor"/></span>
   </p>;
 }
